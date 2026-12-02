@@ -19,8 +19,8 @@ const operations = {
   pdf_info: ['Inspect PDF','info','Open a local PDF editor to show the page count and file size of a selected PDF.']
 };
 function makeServer(){
-  const server = new McpServer({name:'pdfjuggle',version:'0.1.0'});
-  registerAppResource(server,'PDFJuggle editor',uri,{},async()=>({contents:[{uri,mimeType:RESOURCE_MIME_TYPE,text:html,_meta:{ui:{prefersBorder:true,csp:{connectDomains:[],resourceDomains:[]}}}}]}));
+  const server = new McpServer({name:'pdfjuggle',version:'0.2.0'});
+  registerAppResource(server,'PDFJuggle editor',uri,{},async()=>({contents:[{uri,mimeType:RESOURCE_MIME_TYPE,text:html,_meta:{ui:{prefersBorder:true,csp:{connectDomains:['https://pdfjuggle.com'],resourceDomains:[]}}}}]}));
   for(const [name,[title,operation,description]] of Object.entries(operations)){
     const inputSchema = ['extract','remove','rotate'].includes(operation) ? {pages:z.string().max(250).optional(),...(operation==='rotate'?{angle:z.enum(['90','180','270']).optional()}: {})} : {};
     registerAppTool(server,name,{title,description:description+' The user selects files and confirms processing in the editor. No PDF is uploaded to this MCP server. This tool only opens the editor, not a completed PDF.',inputSchema,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false,idempotentHint:true},_meta:{ui:{resourceUri:uri},'openai/toolInvocation/invoking':'Opening PDFJuggle…','openai/toolInvocation/invoked':'PDFJuggle editor opened'}},async args=>({structuredContent:{operation,pages:args?.pages??'',angle:args?.angle??'90'},content:[{type:'text',text:'PDFJuggle editor opened. Select local PDF files, check the settings, and click Process. The tool has not processed any files yet.'}]}));
@@ -32,7 +32,7 @@ const challenge=process.env.OPENAI_CHALLENGE_TOKEN;
 createServer(async(req,res)=>{
   const path = new URL(req.url,'http://localhost').pathname;
   if(req.method==='GET'&&path==='/'){res.writeHead(200,{'Content-Type':'text/plain'}).end('PDFJuggle MCP server');return;}
-  if(req.method==='GET'&&path==='/editor'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"}).end(html);return;}
+  if(req.method==='GET'&&path==='/editor'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://pdfjuggle.com; base-uri 'none'; form-action 'none'"}).end(html);return;}
   if(req.method==='GET'&&path==='/.well-known/openai-apps-challenge'&&challenge){res.writeHead(200,{'Content-Type':'text/plain'}).end(challenge);return;}
   if(path!=='/mcp'){res.writeHead(404).end('Not found');return;}
   if(!['GET','POST','DELETE'].includes(req.method)){res.writeHead(405).end();return;}
