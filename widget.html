@@ -98,6 +98,8 @@ input[type=file]{border:1px dashed var(--line-strong);padding:10px 12px;backgrou
 #upsell{margin-top:12px;padding:14px;border:1px dashed var(--gold-line);border-radius:12px;background:var(--gold-bg)}
 #upsell p{color:var(--gold);margin:0 0 10px}
 
+.pj-donedetails{margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:Canvas;font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
+.pj-suggesthead{font-weight:700;margin:0 0 8px;color:CanvasText}
 .pj-foot{margin-top:14px;font-size:12px;color:GrayText;text-align:center}
 </style>
 </head>
@@ -112,64 +114,21 @@ input[type=file]{border:1px dashed var(--line-strong);padding:10px 12px;backgrou
     </div>
   </div>
   <div class="pj-account">
-    <button id="signinbtn" class="pj-btn small" type="button">Sign in</button>
-    <button id="accountchip" class="pj-chip" type="button" hidden aria-label="View your PDFJuggle profile">
-      <span id="avatar" class="pj-avatar" aria-hidden="true">?</span>
-      <span id="accountemail" class="pj-email"></span>
-      <svg class="pj-crown-chip" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 18.5h16l-1.4-8.2-4.3 3.9L12 6.6 9.7 14.2 5.4 10.3 4 18.5zm0 1.6h16v1.4H4z"/></svg>
-      <span id="planbadge" class="pj-badge">FREE</span>
-    </button>
+    <span class="pj-badge">FREE · 5/DAY</span>
+    <a class="pj-btn small ghost" href="https://pdfjuggle.com/login.php" target="_blank" rel="noopener">Sign in at PDFJuggle</a>
+    <a class="pj-btn small" href="https://pdfjuggle.com/pricing.php" target="_blank" rel="noopener">Get Premium</a>
   </div>
 </header>
-
-<section id="signinpanel" class="pj-panel" hidden aria-label="Sign in to PDFJuggle">
-  <h2>Sign in to PDFJuggle</h2>
-  <p>Use your pdfjuggle.com account to unlock Premium tools and unlimited files. The tools in this editor stay free either way.</p>
-  <label for="loginemail">Email</label>
-  <input id="loginemail" type="email" autocomplete="username" placeholder="you@example.com">
-  <div id="passwordbox">
-    <label for="loginpassword">Password</label>
-    <input id="loginpassword" type="password" autocomplete="current-password" placeholder="Your pdfjuggle.com password">
-  </div>
-  <div id="codebox" hidden>
-    <label for="logincode">Plugin code</label>
-    <input id="logincode" type="text" autocomplete="one-time-code" placeholder="Code from your PDFJuggle profile">
-  </div>
-  <button id="codetoggle" class="pj-linklike" type="button">Use plugin code instead</button>
-  <div class="pj-row">
-    <button id="dologin" type="button">Sign in</button>
-    <button id="cancellogin" class="pj-btn ghost" type="button">Cancel</button>
-  </div>
-  <p id="signinerror" class="pj-error" role="alert" hidden></p>
-  <p>Don't have an account? <a href="https://pdfjuggle.com/signup.php" target="_blank" rel="noopener">Create a free account at pdfjuggle.com</a></p>
-</section>
-
-<section id="profilepanel" class="pj-panel" hidden aria-label="Your PDFJuggle profile">
-  <h2>Your PDFJuggle profile</h2>
-  <dl class="pj-kv">
-    <dt>Name</dt><dd id="pfname">—</dd>
-    <dt>Email</dt><dd id="pfemail">—</dd>
-    <dt>Plan</dt><dd><span class="pj-planpill"><svg class="pj-crown-plan" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 18.5h16l-1.4-8.2-4.3 3.9L12 6.6 9.7 14.2 5.4 10.3 4 18.5zm0 1.6h16v1.4H4z"/></svg><span id="pfplan">—</span></span></dd>
-    <dt>Billing</dt><dd id="pfbilling">—</dd>
-    <dt>Purchased</dt><dd id="pfpurchased">—</dd>
-    <dt>Expires</dt><dd id="pfexpires">—</dd>
-    <dt>Days left</dt><dd id="pfdays">—</dd>
-  </dl>
-  <div class="pj-row">
-    <a class="pj-btn" href="https://pdfjuggle.com/pricing.php" target="_blank" rel="noopener">Renew / upgrade</a>
-    <button id="signout" class="pj-btn ghost" type="button">Sign out</button>
-  </div>
-</section>
 
 <section class="pj-card" aria-label="PDF editor">
   <p>Choose a PDF operation. Files are processed in this browser; they are not sent to the PDFJuggle MCP server.</p>
   <label for="operation">Operation</label>
   <select id="operation">
     <option value="merge">Merge PDFs</option>
-    <option value="extract">Extract pages</option>
+    <option value="split">Split PDF (page ranges)</option>
+    <option value="compress">Compress PDF (basic)</option>
     <option value="rotate">Rotate pages</option>
     <option value="remove">Remove pages</option>
-    <option value="info">PDF information</option>
   </select>
   <label for="files">Select PDF files</label>
   <input id="files" type="file" accept="application/pdf,.pdf" multiple>
@@ -197,24 +156,25 @@ input[type=file]{border:1px dashed var(--line-strong);padding:10px 12px;backgrou
   <h2>Daily free limit reached</h2>
   <p>You've used today's 5 free operations.</p>
   <div class="pj-row">
-    <button id="limitsignin" type="button">Sign in</button>
     <a class="pj-btn" href="https://pdfjuggle.com/pricing.php" target="_blank" rel="noopener">Get Premium — ₹149/mo</a>
+    <a class="pj-btn ghost" href="https://pdfjuggle.com/login.php" target="_blank" rel="noopener">Sign in at PDFJuggle</a>
   </div>
-  <p>Premium is unlimited here and unlocks all 90 tools on pdfjuggle.com.</p>
+  <p>Premium unlocks all 92 tools on pdfjuggle.com. You can also keep using the free tools at pdfjuggle.com — 81 free tools, 20 files a day.</p>
 </section>
 
 <section id="sitepanel" hidden>
-  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Done! Check 90 tools to convert — free at PDFJuggle</h2>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Done! Check 92 tools to convert — free at PDFJuggle</h2>
   <p>Compress PDF, PDF to Word, sign PDF, OCR, AI tools and more — your files never leave your device.</p>
+  <div id="donedetails" class="pj-donedetails"></div>
+  <p id="suggesthead" class="pj-suggesthead"></p>
   <div id="sitelinks"></div>
-  <div id="premiumline" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 18.5h16l-1.4-8.2-4.3 3.9L12 6.6 9.7 14.2 5.4 10.3 4 18.5zm0 1.6h16v1.4H4z"/></svg><span id="premiumlinetext"></span></div>
   <div id="upsell">
-    <p><strong>Premium ₹149/mo</strong> — unlimited here + all 90 tools unlocked.</p>
+    <p><strong>Premium ₹149/mo</strong> — all 92 tools unlocked at pdfjuggle.com.</p>
     <a class="pj-btn" href="https://pdfjuggle.com/pricing.php" target="_blank" rel="noopener">See Premium plans</a>
   </div>
 </section>
 
-<p class="pj-foot">PDFJuggle processes files locally in your browser. Account sign-in (optional) talks only to pdfjuggle.com over HTTPS.</p>
+<p class="pj-foot">PDFJuggle processes files locally in your browser — nothing is uploaded. Accounts and Premium live at pdfjuggle.com.</p>
 </main>
 <script>/* PDF_LIBRARY */</script><script>/* PAGE_PARSER */
 /* WIDGET_CODE */</script>
